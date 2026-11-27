@@ -1,0 +1,14 @@
+{
+  "raw_ingest": {
+    "query_id_preserved": true,
+    "query_id": "ba9e64e5-7d59-420d-8f0f-542cd2fcbfed",
+    "execution_before": "122ca818-c8e0-49a2-98a4-feabb3b237de",
+    "execution_after": "fc70adbd-31cf-4c90-a0d9-eb2b12184737"
+  },
+  "live_metrics": {
+    "query_id_preserved": true,
+    "query_id": "50ca10f9-0718-49f2-9ed9-9d637afab58b",
+    "execution_before": "a5f7ba41-91dd-44f5-8e6e-4a20e2df8ba9",
+    "execution_after": "35693bed-8651-41f6-8b7e-095777b1a237"
+  }
+}

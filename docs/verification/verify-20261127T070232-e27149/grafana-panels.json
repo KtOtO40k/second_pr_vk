@@ -1,0 +1,360 @@
+{
+  "1": {
+    "title": "Температура по датчикам · завершённые окна",
+    "passed": true,
+    "response": {
+      "results": {
+        "A": {
+          "status": 200,
+          "frames": [
+            {
+              "schema": {
+                "refId": "A",
+                "meta": {
+                  "type": "timeseries-wide",
+                  "typeVersion": [
+                    0,
+                    1
+                  ],
+                  "executedQueryString": "SELECT window_start AS \"time\", avg_value AS value, device_id AS metric FROM public.live_metrics WHERE window_start BETWEEN '2026-11-27T06:32:00Z' AND '2026-11-27T06:52:00Z' AND run_id IN ('verify-20261127T070232-e27149') AND device_id <> '__control__' ORDER BY 1"
+                },
+                "fields": [
+                  {
+                    "name": "Time",
+                    "type": "time",
+                    "typeInfo": {
+                      "frame": "time.Time"
+                    }
+                  },
+                  {
+                    "name": "sensor-01",
+                    "type": "number",
+                    "typeInfo": {
+                      "frame": "float64",
+                      "nullable": true
+                    }
+                  },
+                  {
+                    "name": "sensor-02",
+                    "type": "number",
+                    "typeInfo": {
+                      "frame": "float64",
+                      "nullable": true
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "values": [
+                  [
+                    1795761120000,
+                    1795761180000,
+                    1795761300000,
+                    1795761600000
+                  ],
+                  [
+                    22,
+                    null,
+                    null,
+                    26
+                  ],
+                  [
+                    null,
+                    30,
+                    32,
+                    null
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "2": {
+    "title": "События по окнам",
+    "passed": true,
+    "response": {
+      "results": {
+        "A": {
+          "status": 200,
+          "frames": [
+            {
+              "schema": {
+                "refId": "A",
+                "meta": {
+                  "type": "timeseries-wide",
+                  "typeVersion": [
+                    0,
+                    1
+                  ],
+                  "executedQueryString": "SELECT window_start AS \"time\", cnt AS value, device_id AS metric FROM public.live_metrics WHERE window_start BETWEEN '2026-11-27T06:32:00Z' AND '2026-11-27T06:52:00Z' AND run_id IN ('verify-20261127T070232-e27149') AND device_id <> '__control__' ORDER BY 1"
+                },
+                "fields": [
+                  {
+                    "name": "Time",
+                    "type": "time",
+                    "typeInfo": {
+                      "frame": "time.Time"
+                    }
+                  },
+                  {
+                    "name": "sensor-01",
+                    "type": "number",
+                    "typeInfo": {
+                      "frame": "float64",
+                      "nullable": true
+                    }
+                  },
+                  {
+                    "name": "sensor-02",
+                    "type": "number",
+                    "typeInfo": {
+                      "frame": "float64",
+                      "nullable": true
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "values": [
+                  [
+                    1795761120000,
+                    1795761180000,
+                    1795761300000,
+                    1795761600000
+                  ],
+                  [
+                    3,
+                    null,
+                    null,
+                    1
+                  ],
+                  [
+                    null,
+                    1,
+                    1,
+                    null
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "3": {
+    "title": "Последнее обновление витрины",
+    "passed": true,
+    "response": {
+      "results": {
+        "A": {
+          "status": 200,
+          "frames": [
+            {
+              "schema": {
+                "refId": "A",
+                "meta": {
+                  "typeVersion": [
+                    0,
+                    0
+                  ],
+                  "executedQueryString": "SELECT EXTRACT(EPOCH FROM MAX(updated_at))*1000 AS updated_at FROM public.live_metrics WHERE run_id IN ('verify-20261127T070232-e27149') AND device_id <> '__control__'"
+                },
+                "fields": [
+                  {
+                    "name": "updated_at",
+                    "type": "number",
+                    "typeInfo": {
+                      "frame": "float64",
+                      "nullable": true
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "values": [
+                  [
+                    1795763186041.821
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "4": {
+    "title": "События в выбранном периоде",
+    "passed": true,
+    "response": {
+      "results": {
+        "A": {
+          "status": 200,
+          "frames": [
+            {
+              "schema": {
+                "refId": "A",
+                "meta": {
+                  "typeVersion": [
+                    0,
+                    0
+                  ],
+                  "executedQueryString": "SELECT COALESCE(SUM(cnt),0) AS events FROM public.live_metrics WHERE window_start BETWEEN '2026-11-27T06:32:00Z' AND '2026-11-27T06:52:00Z' AND run_id IN ('verify-20261127T070232-e27149') AND device_id <> '__control__'"
+                },
+                "fields": [
+                  {
+                    "name": "events",
+                    "type": "number",
+                    "typeInfo": {
+                      "frame": "float64",
+                      "nullable": true
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "values": [
+                  [
+                    6
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "5": {
+    "title": "Завершённые окна",
+    "passed": true,
+    "response": {
+      "results": {
+        "A": {
+          "status": 200,
+          "frames": [
+            {
+              "schema": {
+                "refId": "A",
+                "meta": {
+                  "typeVersion": [
+                    0,
+                    0
+                  ],
+                  "executedQueryString": "SELECT window_start, device_id, cnt, avg_value, max_value, updated_at FROM public.live_metrics WHERE window_start BETWEEN '2026-11-27T06:32:00Z' AND '2026-11-27T06:52:00Z' AND run_id IN ('verify-20261127T070232-e27149') AND device_id <> '__control__' ORDER BY window_start DESC, device_id"
+                },
+                "fields": [
+                  {
+                    "name": "window_start",
+                    "type": "time",
+                    "typeInfo": {
+                      "frame": "time.Time",
+                      "nullable": true
+                    }
+                  },
+                  {
+                    "name": "device_id",
+                    "type": "string",
+                    "typeInfo": {
+                      "frame": "string",
+                      "nullable": true
+                    }
+                  },
+                  {
+                    "name": "cnt",
+                    "type": "number",
+                    "typeInfo": {
+                      "frame": "int64",
+                      "nullable": true
+                    }
+                  },
+                  {
+                    "name": "avg_value",
+                    "type": "number",
+                    "typeInfo": {
+                      "frame": "float64",
+                      "nullable": true
+                    }
+                  },
+                  {
+                    "name": "max_value",
+                    "type": "number",
+                    "typeInfo": {
+                      "frame": "float64",
+                      "nullable": true
+                    }
+                  },
+                  {
+                    "name": "updated_at",
+                    "type": "time",
+                    "typeInfo": {
+                      "frame": "time.Time",
+                      "nullable": true
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "values": [
+                  [
+                    1795761600000,
+                    1795761300000,
+                    1795761180000,
+                    1795761120000
+                  ],
+                  [
+                    "sensor-01",
+                    "sensor-02",
+                    "sensor-02",
+                    "sensor-01"
+                  ],
+                  [
+                    1,
+                    1,
+                    1,
+                    3
+                  ],
+                  [
+                    26,
+                    32,
+                    30,
+                    22
+                  ],
+                  [
+                    26,
+                    32,
+                    30,
+                    24
+                  ],
+                  [
+                    1795763186041,
+                    1795763074784,
+                    1795763074784,
+                    1795763029801
+                  ]
+                ],
+                "nanos": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  [
+                    821000,
+                    644000,
+                    644000,
+                    329000
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

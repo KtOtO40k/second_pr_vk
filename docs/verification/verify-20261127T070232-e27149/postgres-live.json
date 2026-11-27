@@ -1,0 +1,30 @@
+[
+  {
+    "window_start": "2026-11-27T06:32:00",
+    "device_id": "sensor-01",
+    "cnt": 3,
+    "avg_value": 22,
+    "max_value": 24
+  },
+  {
+    "window_start": "2026-11-27T06:33:00",
+    "device_id": "sensor-02",
+    "cnt": 1,
+    "avg_value": 30,
+    "max_value": 30
+  },
+  {
+    "window_start": "2026-11-27T06:35:00",
+    "device_id": "sensor-02",
+    "cnt": 1,
+    "avg_value": 32,
+    "max_value": 32
+  },
+  {
+    "window_start": "2026-11-27T06:40:00",
+    "device_id": "sensor-01",
+    "cnt": 1,
+    "avg_value": 26,
+    "max_value": 26
+  }
+]

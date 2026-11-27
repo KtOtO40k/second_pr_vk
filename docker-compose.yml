@@ -1,0 +1,222 @@
+# Практическая №2, вариант 2: поток IoT-событий без потерь и задвоений.
+# Лёгкий стенд: Redpanda (Kafka API) -> Spark Structured Streaming -> Iceberg на MinIO.
+# Общий JDBC-каталог Spark/Trino; live-витрина PostgreSQL -> Grafana.
+#
+#   docker compose --profile demo up -d                     # инфраструктура + producer + streaming-джоб
+#   docker compose --profile batch run --rm spark-batch   # суточный отчёт (batch)
+#   docker compose down -v                   # остановить и удалить данные
+
+x-spark-env: &spark-env
+  AWS_ACCESS_KEY_ID: minioadmin
+  AWS_SECRET_ACCESS_KEY: minioadmin123
+  AWS_REGION: us-east-1
+  KAFKA_BOOTSTRAP: redpanda:9092
+  KAFKA_TOPIC: ${KAFKA_TOPIC:-iot.events}
+  PG_URL: jdbc:postgresql://postgres:5432/iceberg_catalog
+  PG_USER: iceberg
+  PG_PASSWORD: iceberg
+  S3_ENDPOINT: http://minio:9000
+  WAREHOUSE: s3://warehouse/
+  CHECKPOINT_ROOT: /checkpoints/${PIPELINE_ID:-v2}
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:v24.1.7
+    container_name: p2-redpanda
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --overprovisioned
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=internal://0.0.0.0:9092
+      - --advertise-kafka-addr=internal://redpanda:9092
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster info -X brokers=localhost:9092 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 1g
+
+  redpanda-init:
+    image: redpandadata/redpanda:v24.1.7
+    container_name: p2-redpanda-init
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - rpk topic create ${KAFKA_TOPIC:-iot.events} -p 3 -r 1 -X brokers=redpanda:9092 || true
+    restart: "no"
+
+  # Официальные образы minio/minio сняты с Docker Hub, поэтому берём сборку bitnamilegacy (тот же MinIO).
+  # MINIO_DEFAULT_BUCKETS сам создаёт бакет warehouse, отдельный init-контейнер не нужен.
+  minio:
+    image: bitnamilegacy/minio:2024.6.13-debian-12-r0
+    container_name: p2-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+      MINIO_DEFAULT_BUCKETS: warehouse
+    ports:
+      - "9001:9001"   # веб-консоль MinIO
+    volumes:
+      - minio-data:/bitnami/minio/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/minio/health/live || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    mem_limit: 512m
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: p2-postgres
+    environment:
+      POSTGRES_DB: iceberg_catalog
+      POSTGRES_USER: iceberg
+      POSTGRES_PASSWORD: iceberg
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iceberg -d iceberg_catalog"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 512m
+
+  # Источник: симулятор IoT-датчиков (дубли, поздние и неупорядоченные события)
+  producer:
+    image: python:3.11-slim
+    container_name: p2-producer
+    profiles: ["demo"]
+    depends_on:
+      redpanda-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BOOTSTRAP: redpanda:9092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-iot.events}
+      RUN_ID: ${RUN_ID:-demo}
+      RATE_PER_SEC: "10"
+      DUP_PROB: "0.10"
+      OOO_PROB: "0.10"
+      LATE_PROB: "0.05"
+    volumes:
+      - ./producer:/app:ro
+    command: sh -c "pip install -q confluent-kafka==2.4.0 && python -u /app/producer.py"
+    restart: unless-stopped
+    mem_limit: 256m
+
+  # Streaming: Job A (raw -> Iceberg, идемпотентно) и Job B (live-окна с watermark)
+  spark-stream:
+    image: apache/spark:3.5.1-python3
+    container_name: p2-spark-stream
+    user: root
+    depends_on:
+      minio:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redpanda-init:
+        condition: service_completed_successfully
+    environment: *spark-env
+    volumes:
+      - ./spark:/app:ro
+      - spark-checkpoints:/checkpoints
+      - ivy-cache:/tmp/.ivy2
+    command: >
+      /opt/spark/bin/spark-submit
+      --master local[2]
+      --driver-memory 1g
+      --conf spark.jars.ivy=/tmp/.ivy2
+      --packages ${SPARK_PACKAGES:-org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.5.2,org.apache.iceberg:iceberg-aws-bundle:1.5.2,org.postgresql:postgresql:42.7.3}
+      /app/stream_job.py
+    restart: unless-stopped
+    mem_limit: 2g
+
+  # Batch: суточный отчёт по event-time из сырой таблицы (запускается вручную)
+  spark-batch:
+    image: apache/spark:3.5.1-python3
+    container_name: p2-spark-batch
+    user: root
+    profiles: ["batch"]
+    environment: *spark-env
+    volumes:
+      - ./spark:/app:ro
+      - ivy-cache:/tmp/.ivy2
+    command: >
+      /opt/spark/bin/spark-submit
+      --master local[2]
+      --driver-memory 1g
+      --conf spark.jars.ivy=/tmp/.ivy2
+      --packages ${SPARK_PACKAGES:-org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.5.2,org.apache.iceberg:iceberg-aws-bundle:1.5.2,org.postgresql:postgresql:42.7.3}
+      /app/batch_report.py
+    mem_limit: 2g
+
+
+  trino:
+    image: trinodb/trino:470
+    container_name: p2-trino
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${TRINO_HTTP_PORT:-18080}:8080"
+    volumes:
+      - ./trino/catalog:/etc/trino/catalog:ro
+      - ./trino/jvm.config:/etc/trino/jvm.config:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/v1/info >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    mem_limit: 1536m
+
+  grafana:
+    image: grafana/grafana:11.6.0
+    container_name: p2-grafana
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: lab-admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://localhost:3000/api/health | grep -q ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+    mem_limit: 256m
+
+  scenario-producer:
+    image: python:3.11-slim
+    profiles: ["test"]
+    depends_on:
+      redpanda-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BOOTSTRAP: redpanda:9092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-iot.events}
+    volumes:
+      - ./producer:/app:ro
+    entrypoint: ["sh", "-c", "pip install -q confluent-kafka==2.4.0 && python -u /app/scenario.py \"$$@\"", "--"]
+    mem_limit: 256m
+
+volumes:
+  grafana-data:
+  minio-data:
+  pg-data:
+  spark-checkpoints:
+  ivy-cache:

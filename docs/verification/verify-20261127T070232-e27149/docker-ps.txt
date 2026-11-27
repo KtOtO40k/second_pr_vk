@@ -1,0 +1,7 @@
+NAME              IMAGE                                        COMMAND                  SERVICE        CREATED          STATUS                        PORTS
+p2-grafana        grafana/grafana:11.6.0                       "/run.sh"                grafana        17 minutes ago   Up About a minute (healthy)   127.0.0.1:3000->3000/tcp
+p2-minio          bitnamilegacy/minio:2024.6.13-debian-12-r0   "/opt/bitnami/script…"   minio          17 minutes ago   Up 17 minutes (healthy)       9000/tcp, 0.0.0.0:9001->9001/tcp
+p2-postgres       postgres:16-alpine                           "docker-entrypoint.s…"   postgres       17 minutes ago   Up 17 minutes (healthy)       5432/tcp
+p2-redpanda       redpandadata/redpanda:v24.1.7                "/entrypoint.sh redp…"   redpanda       17 minutes ago   Up 17 minutes (healthy)       8081-8082/tcp, 9092/tcp, 9644/tcp
+p2-spark-stream   apache/spark:3.5.1-python3                   "/opt/entrypoint.sh …"   spark-stream   5 minutes ago    Up 3 minutes                  
+p2-trino          trinodb/trino:470                            "/usr/lib/trino/bin/…"   trino          9 minutes ago    Up 8 minutes (healthy)        127.0.0.1:18080->8080/tcp

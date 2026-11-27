@@ -1,0 +1,221 @@
+{
+  "run_id": "verify-20261127T070232-e27149",
+  "anchor": "2026-11-27T06:32:00+00:00",
+  "pipeline_id": "verify-d59e540a58d8",
+  "topic": "iot.verify-d59e540a58d8",
+  "phases": [
+    {
+      "name": "initial",
+      "events": [
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:a",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 20.0,
+          "event_ts_ms": 1795761130000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:b",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 24.0,
+          "event_ts_ms": 1795761160000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:a",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 20.0,
+          "event_ts_ms": 1795761130000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:c",
+          "device_id": "sensor-02",
+          "metric": "temperature",
+          "value": 30.0,
+          "event_ts_ms": 1795761190000
+        }
+      ],
+      "ack": {
+        "delivered": 4,
+        "end_offsets": {
+          "1": 4
+        }
+      }
+    },
+    {
+      "name": "within-watermark",
+      "events": [
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:d-ooo",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 22.0,
+          "event_ts_ms": 1795761140000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:e",
+          "device_id": "sensor-02",
+          "metric": "temperature",
+          "value": 32.0,
+          "event_ts_ms": 1795761300000
+        }
+      ],
+      "ack": {
+        "delivered": 2,
+        "end_offsets": {
+          "1": 6
+        }
+      }
+    },
+    {
+      "name": "too-late",
+      "events": [
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:late",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 100.0,
+          "event_ts_ms": 1795761150000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:a",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 20.0,
+          "event_ts_ms": 1795761130000
+        }
+      ],
+      "ack": {
+        "delivered": 2,
+        "end_offsets": {
+          "1": 8
+        }
+      }
+    },
+    {
+      "name": "close-windows",
+      "events": [
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:control-1",
+          "device_id": "__control__",
+          "metric": "control",
+          "value": 0.0,
+          "event_ts_ms": 1795761600000
+        }
+      ],
+      "ack": {
+        "delivered": 1,
+        "end_offsets": {
+          "1": 9
+        }
+      }
+    },
+    {
+      "name": "replay-after-restart",
+      "events": [
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:a",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 20.0,
+          "event_ts_ms": 1795761130000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:b",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 24.0,
+          "event_ts_ms": 1795761160000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:c",
+          "device_id": "sensor-02",
+          "metric": "temperature",
+          "value": 30.0,
+          "event_ts_ms": 1795761190000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:d-ooo",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 22.0,
+          "event_ts_ms": 1795761140000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:e",
+          "device_id": "sensor-02",
+          "metric": "temperature",
+          "value": 32.0,
+          "event_ts_ms": 1795761300000
+        },
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:late",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 100.0,
+          "event_ts_ms": 1795761150000
+        }
+      ],
+      "ack": {
+        "delivered": 6,
+        "end_offsets": {
+          "1": 15
+        }
+      }
+    },
+    {
+      "name": "new-after-restart",
+      "events": [
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:f-after-restart",
+          "device_id": "sensor-01",
+          "metric": "temperature",
+          "value": 26.0,
+          "event_ts_ms": 1795761620000
+        }
+      ],
+      "ack": {
+        "delivered": 1,
+        "end_offsets": {
+          "1": 16
+        }
+      }
+    },
+    {
+      "name": "close-after-restart",
+      "events": [
+        {
+          "run_id": "verify-20261127T070232-e27149",
+          "event_id": "verify-20261127T070232-e27149:control-2",
+          "device_id": "__control__",
+          "metric": "control",
+          "value": 0.0,
+          "event_ts_ms": 1795762020000
+        }
+      ],
+      "ack": {
+        "delivered": 1,
+        "end_offsets": {
+          "1": 17
+        }
+      }
+    }
+  ]
+}

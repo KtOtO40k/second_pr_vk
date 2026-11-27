@@ -1,0 +1,83 @@
+{
+  "results": {
+    "A": {
+      "status": 200,
+      "frames": [
+        {
+          "schema": {
+            "refId": "A",
+            "meta": {
+              "typeVersion": [
+                0,
+                0
+              ],
+              "executedQueryString": "SELECT window_start, device_id, cnt, avg_value FROM public.live_metrics WHERE run_id='verify-20261127T070232-e27149' AND device_id <> '__control__' ORDER BY 1,2"
+            },
+            "fields": [
+              {
+                "name": "window_start",
+                "type": "time",
+                "typeInfo": {
+                  "frame": "time.Time",
+                  "nullable": true
+                }
+              },
+              {
+                "name": "device_id",
+                "type": "string",
+                "typeInfo": {
+                  "frame": "string",
+                  "nullable": true
+                }
+              },
+              {
+                "name": "cnt",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "int64",
+                  "nullable": true
+                }
+              },
+              {
+                "name": "avg_value",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "float64",
+                  "nullable": true
+                }
+              }
+            ]
+          },
+          "data": {
+            "values": [
+              [
+                1795761120000,
+                1795761180000,
+                1795761300000,
+                1795761600000
+              ],
+              [
+                "sensor-01",
+                "sensor-02",
+                "sensor-02",
+                "sensor-01"
+              ],
+              [
+                3,
+                1,
+                1,
+                1
+              ],
+              [
+                22,
+                30,
+                32,
+                26
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

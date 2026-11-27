@@ -1,0 +1,16 @@
+apiVersion: 1
+datasources:
+  - name: IoT PostgreSQL
+    uid: iot-postgres
+    type: grafana-postgresql-datasource
+    url: postgres:5432
+    user: grafana_reader
+    isDefault: true
+    editable: false
+    jsonData:
+      database: iceberg_catalog
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    secureJsonData:
+      password: grafana-reader

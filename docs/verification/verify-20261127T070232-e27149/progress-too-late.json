@@ -1,0 +1,174 @@
+{
+  "raw_ingest": {
+    "active": true,
+    "run_id": "122ca818-c8e0-49a2-98a4-feabb3b237de",
+    "query_id": "ba9e64e5-7d59-420d-8f0f-542cd2fcbfed",
+    "progress": {
+      "id": "ba9e64e5-7d59-420d-8f0f-542cd2fcbfed",
+      "runId": "122ca818-c8e0-49a2-98a4-feabb3b237de",
+      "name": "raw_ingest",
+      "timestamp": "2026-11-27T07:04:12.000Z",
+      "batchId": 3,
+      "numInputRows": 2,
+      "inputRowsPerSecond": 0.6668889629876625,
+      "processedRowsPerSecond": 1.0875475802066341,
+      "durationMs": {
+        "addBatch": 1648,
+        "commitOffsets": 93,
+        "getBatch": 1,
+        "latestOffset": 5,
+        "queryPlanning": 41,
+        "triggerExecution": 1839,
+        "walCommit": 48
+      },
+      "stateOperators": [],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[iot.verify-d59e540a58d8]]",
+          "startOffset": {
+            "iot.verify-d59e540a58d8": {
+              "2": 0,
+              "1": 6,
+              "0": 0
+            }
+          },
+          "endOffset": {
+            "iot.verify-d59e540a58d8": {
+              "2": 0,
+              "1": 8,
+              "0": 0
+            }
+          },
+          "latestOffset": {
+            "iot.verify-d59e540a58d8": {
+              "2": 0,
+              "1": 8,
+              "0": 0
+            }
+          },
+          "numInputRows": 2,
+          "inputRowsPerSecond": 0.6668889629876625,
+          "processedRowsPerSecond": 1.0875475802066341,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "ForeachBatchSink",
+        "numOutputRows": -1
+      }
+    },
+    "exception": null
+  },
+  "live_metrics": {
+    "active": true,
+    "run_id": "a5f7ba41-91dd-44f5-8e6e-4a20e2df8ba9",
+    "query_id": "50ca10f9-0718-49f2-9ed9-9d637afab58b",
+    "progress": {
+      "id": "50ca10f9-0718-49f2-9ed9-9d637afab58b",
+      "runId": "a5f7ba41-91dd-44f5-8e6e-4a20e2df8ba9",
+      "name": "live_metrics",
+      "timestamp": "2026-11-27T07:04:12.000Z",
+      "batchId": 5,
+      "numInputRows": 2,
+      "inputRowsPerSecond": 0.6666666666666666,
+      "processedRowsPerSecond": 0.718132854578097,
+      "durationMs": {
+        "addBatch": 2559,
+        "commitOffsets": 80,
+        "getBatch": 1,
+        "latestOffset": 5,
+        "queryPlanning": 88,
+        "triggerExecution": 2785,
+        "walCommit": 48
+      },
+      "eventTime": {
+        "avg": "2026-11-27T06:32:20.000Z",
+        "max": "2026-11-27T06:32:30.000Z",
+        "min": "2026-11-27T06:32:10.000Z",
+        "watermark": "2026-11-27T06:33:00.000Z"
+      },
+      "stateOperators": [
+        {
+          "operatorName": "stateStoreSave",
+          "numRowsTotal": 2,
+          "numRowsUpdated": 0,
+          "allUpdatesTimeMs": 2,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 22,
+          "commitTimeMs": 271,
+          "memoryUsedBytes": 2616,
+          "numRowsDroppedByWatermark": 0,
+          "numShufflePartitions": 4,
+          "numStateStoreInstances": 4,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 40,
+            "loadedMapCacheMissCount": 0,
+            "stateOnCurrentVersionSizeBytes": 1216
+          }
+        },
+        {
+          "operatorName": "dedupeWithinWatermark",
+          "numRowsTotal": 5,
+          "numRowsUpdated": 0,
+          "allUpdatesTimeMs": 20,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 0,
+          "commitTimeMs": 256,
+          "memoryUsedBytes": 3096,
+          "numRowsDroppedByWatermark": 2,
+          "numShufflePartitions": 4,
+          "numStateStoreInstances": 4,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 20,
+            "loadedMapCacheMissCount": 0,
+            "numDroppedDuplicateRows": 0,
+            "stateOnCurrentVersionSizeBytes": 1576
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[iot.verify-d59e540a58d8]]",
+          "startOffset": {
+            "iot.verify-d59e540a58d8": {
+              "2": 0,
+              "1": 6,
+              "0": 0
+            }
+          },
+          "endOffset": {
+            "iot.verify-d59e540a58d8": {
+              "2": 0,
+              "1": 8,
+              "0": 0
+            }
+          },
+          "latestOffset": {
+            "iot.verify-d59e540a58d8": {
+              "2": 0,
+              "1": 8,
+              "0": 0
+            }
+          },
+          "numInputRows": 2,
+          "inputRowsPerSecond": 0.6666666666666666,
+          "processedRowsPerSecond": 0.718132854578097,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "ForeachBatchSink",
+        "numOutputRows": -1
+      }
+    },
+    "exception": null
+  }
+}

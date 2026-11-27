@@ -1,0 +1,1 @@
+kafka messages: 9820 | unique event_id: 8935 | duplicates: 885

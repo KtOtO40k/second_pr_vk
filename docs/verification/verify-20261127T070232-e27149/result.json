@@ -1,0 +1,49 @@
+{
+  "run_id": "verify-20261127T070232-e27149",
+  "passed": true,
+  "report_sha256_before": "06d4e7039daf9ce5746533992cc6afcc4a1f3b75d68c53ddc1b569a56ccf4199",
+  "source_messages": 17,
+  "raw_unique": 9,
+  "temperature_unique": 7,
+  "live_unique": 6,
+  "late_event_ids": [
+    "verify-20261127T070232-e27149:late"
+  ],
+  "checkpoint_restart": true,
+  "postgres_matches_iceberg": true,
+  "trino_daily_matches_expected": true,
+  "grafana_query_passed": true,
+  "window_comparison": [
+    [
+      "2026-11-27 06:32:00.000 UTC",
+      "sensor-01",
+      4,
+      3,
+      1
+    ],
+    [
+      "2026-11-27 06:33:00.000 UTC",
+      "sensor-02",
+      1,
+      1,
+      0
+    ],
+    [
+      "2026-11-27 06:35:00.000 UTC",
+      "sensor-02",
+      1,
+      1,
+      0
+    ],
+    [
+      "2026-11-27 06:40:00.000 UTC",
+      "sensor-01",
+      1,
+      1,
+      0
+    ]
+  ],
+  "report_sha256_after": "06d4e7039daf9ce5746533992cc6afcc4a1f3b75d68c53ddc1b569a56ccf4199",
+  "grafana_all_panels_passed": true,
+  "checkpoint_query_ids_preserved": true
+}

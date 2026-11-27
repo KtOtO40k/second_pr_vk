@@ -1,0 +1,48 @@
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.iceberg#iceberg-aws-bundle;1.5.2 from central in [default]
+	org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.5.2 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.1 from central in [default]
+	org.checkerframework#checker-qual;3.42.0 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.postgresql#postgresql;42.7.3 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   15  |   0   |   0   |   0   ||   15  |   0   |
+	---------------------------------------------------------------------
+
+=== daily_report ===
++----------+---------+----+---------+---------+---------+
+|day       |device_id|cnt |avg_value|min_value|max_value|
++----------+---------+----+---------+---------+---------+
+|2026-11-23|sensor-01|1729|22.057   |12.88    |31.31    |
+|2026-11-23|sensor-02|1868|21.982   |12.11    |33.03    |
+|2026-11-23|sensor-03|1772|22.045   |7.73     |33.34    |
+|2026-11-23|sensor-04|1806|21.954   |12.28    |31.14    |
+|2026-11-23|sensor-05|1760|22.029   |10.44    |32.49    |
++----------+---------+----+---------+---------+---------+
+
+=== сверка: сырой слой ===
++----------+----------------+------------------+
+|rows_total|unique_event_ids|duplicates_in_lake|
++----------+----------------+------------------+
+|      8935|            8935|                 0|
++----------+----------------+------------------+
+
+=== сверка: live-слой vs сырой слой (разница = поздние события, которые live не успел учесть) ===
++-----------+-------------------------+
+|live_events|lake_events_in_same_range|
++-----------+-------------------------+
+|       7171|                     7571|
++-----------+-------------------------+
+
